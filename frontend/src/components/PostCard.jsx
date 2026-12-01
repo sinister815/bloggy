@@ -1,10 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-
-function stripHtml(html) {
-  if (!html) return ''
-  return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
-}
+import { decodeEntities, stripHtml } from '../utils/html.js'
 
 function buildPreview(content, limit = 150) {
   const source = stripHtml(content)
@@ -21,6 +17,7 @@ function PostCard({ slug, title, featuredImage, content }) {
   const [hasImageError, setHasImageError] = useState(false)
   const imageSrc = featuredImage?.url || null
   const preview = buildPreview(content)
+  const displayTitle = decodeEntities(title)
 
   return (
     <Link to={`/post/${slug}`}>
@@ -29,7 +26,7 @@ function PostCard({ slug, title, featuredImage, content }) {
           {imageSrc && !hasImageError ? (
             <img
               src={imageSrc}
-              alt={title}
+              alt={displayTitle}
               loading="lazy"
               decoding="async"
               onError={() => setHasImageError(true)}
@@ -49,7 +46,7 @@ function PostCard({ slug, title, featuredImage, content }) {
           )}
         </div>
         <div className="space-y-2 p-4 text-left">
-          <h2 className="text-lg font-semibold leading-tight text-slate-900">{title}</h2>
+          <h2 className="text-lg font-semibold leading-tight text-slate-900">{displayTitle}</h2>
           <p className="text-sm leading-6 text-slate-500">{preview}</p>
         </div>
       </article>

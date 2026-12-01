@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import InfoPageLayout from '../components/InfoPageLayout.jsx'
+import { CONTACT_EMAIL } from '../config/siteConfig.js'
 
 function PrivacyPolicy() {
   return (
@@ -40,23 +41,34 @@ function PrivacyPolicy() {
       <section>
         <h2>5. Cookies, analytics, and advertising</h2>
         <p>
-          Bloggy and its service providers may use cookies or similar technologies to maintain sign-in sessions, support security, measure website usage, and improve site performance. Google Analytics may be used to help us understand how visitors use the website.
+          Bloggy and its service providers use cookies and similar technologies to keep you signed in, protect the website against abuse, remember your preferences, and measure how the website is used. Blocking essential cookies may prevent sign-in or other features from working.
         </p>
         <p>
-          Bloggy may display ads through Google AdSense. When Google ads are served, Google and its partners may use cookies, web beacons, IP addresses, or similar identifiers to provide, measure, and personalize advertising, including based on a visitor’s prior visits to this or other websites, where permitted by the visitor’s settings and applicable law.
+          The cookies you may encounter on this website include:
+        </p>
+        <ul>
+          <li><strong>Session cookie:</strong> set by Bloggy to keep you signed in and to secure account actions.</li>
+          <li><strong>Analytics cookies</strong> (<code>_ga</code>, <code>_gid</code>): set by Google Analytics to measure visits and understand how the website is used.</li>
+          <li><strong>Advertising cookies</strong> (<code>__gads</code>, <code>__gpi</code>, <code>IDE</code> and similar identifiers): set by Google and its partners to serve, limit, and measure advertising.</li>
+        </ul>
+        <p>
+          Third-party vendors, including Google, use cookies to serve ads based on a user&rsquo;s prior visits to this website or other websites. Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to our users based on their visit to this site and/or other sites on the Internet.
         </p>
         <p>
-          Visitors can review or change Google personalized-ad settings at <a className="info-page-link" href="https://adssettings.google.com/" rel="noreferrer" target="_blank">Google Ads Settings</a>. Additional information about how Google uses information from partner sites is available in <a className="info-page-link" href="https://policies.google.com/technologies/partner-sites" rel="noreferrer" target="_blank">Google’s partner-site privacy information</a>. Visitors can also review <a className="info-page-link" href="https://www.aboutads.info/choices/" rel="noreferrer" target="_blank">industry opt-out choices</a> where available.
+          You may opt out of personalized advertising by visiting <a className="info-page-link" href="https://adssettings.google.com/" rel="noreferrer" target="_blank">Google Ads Settings</a>, and you can opt out of a third-party vendor&rsquo;s use of cookies for personalized advertising at <a className="info-page-link" href="https://www.aboutads.info/choices/" rel="noreferrer" target="_blank">www.aboutads.info</a>. More information about how Google uses information from partner sites is available in <a className="info-page-link" href="https://policies.google.com/technologies/partner-sites" rel="noreferrer" target="_blank">Google&rsquo;s partner-site privacy information</a>.
         </p>
         <p>
-          You can manage cookies through your browser settings. Blocking essential cookies may affect sign-in or other site features. Where required, we will provide additional notices or consent choices for analytics and advertising technologies.
+          Where required by law, we ask for your consent before setting analytics and advertising cookies, and you can change or withdraw that choice at any time through the consent message on the website or your browser settings.
         </p>
       </section>
 
       <section>
-        <h2>6. Service providers and sharing</h2>
+        <h2>6. Service providers, sharing, and international transfers</h2>
         <p>
           We may share information with service providers that help operate Bloggy, such as hosting, database, media-storage, analytics, security, and advertising providers. They may process information only as needed to provide their services or as otherwise permitted by law. We do not sell your personal information as a standalone product. Information may also be disclosed when legally required or when necessary to protect users, the website, or our rights.
+        </p>
+        <p>
+          These providers may process information in countries other than your own, including the United States, using appropriate safeguards where required by applicable law.
         </p>
       </section>
 
@@ -68,26 +80,39 @@ function PrivacyPolicy() {
       </section>
 
       <section>
-        <h2>8. Your choices and requests</h2>
+        <h2>8. Your rights and choices</h2>
         <p>
-          You can choose what to publish publicly and may stop using the website at any time. You can contact us to ask about access, correction, or deletion requests, subject to identity verification, technical limits, applicable law, and legitimate retention needs.
+          You can choose what to publish publicly and may stop using the website at any time. Depending on where you live, you may also have the right to access the personal information we hold about you, to have inaccurate information corrected, to request deletion or restriction of processing, to object to certain processing, to receive your information in a portable format, and to withdraw any consent you previously gave.
+        </p>
+        <p>
+          To make a request, email <a className="info-page-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We may need to verify your identity before acting on a request, and some requests are subject to technical limits, applicable law, and legitimate retention needs. If you are in the European Economic Area, the United Kingdom, or Switzerland, you also have the right to lodge a complaint with your local data protection authority.
         </p>
       </section>
 
       <section>
-        <h2>9. Children’s privacy</h2>
+        <h2>9. California residents</h2>
+        <p>
+          If you are a California resident, you have the right to know what personal information we collect and how it is used, to request deletion or correction of your personal information, to opt out of the &ldquo;sale&rdquo; or &ldquo;sharing&rdquo; of personal information (including sharing for cross-context behavioural advertising), and to be free from discrimination for exercising these rights.
+        </p>
+        <p>
+          We do not sell personal information for money. Sharing for personalized advertising can be limited through the consent message on the website and through <a className="info-page-link" href="https://adssettings.google.com/" rel="noreferrer" target="_blank">Google Ads Settings</a>. To make a request, email <a className="info-page-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>10. Children&rsquo;s privacy</h2>
         <p>
           Bloggy is not designed to knowingly collect personal information from children without appropriate authorization. If you believe a child has submitted personal information inappropriately, please contact us so that we can review the request.
         </p>
       </section>
 
       <section>
-        <h2>10. Changes to this policy</h2>
+        <h2>11. Changes to this policy</h2>
         <p>
           We may update this policy to reflect changes to the website, our practices, or applicable requirements. The revised version will be published on this page with an updated date.
         </p>
         <p>
-          For privacy questions, please visit our <Link className="info-page-link" to="/contact">Contact Us page</Link>.
+          For privacy questions or requests, email <a className="info-page-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or use our <Link className="info-page-link" to="/contact">Contact Us page</Link>.
         </p>
       </section>
     </InfoPageLayout>

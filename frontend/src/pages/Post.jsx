@@ -4,21 +4,9 @@ import { getPost, deletePost } from '../api/postService'
 import { Button, Container } from '../components'
 import parse from 'html-react-parser'
 import { useSelector } from 'react-redux'
+import { decodeEntities, stripHtml } from '../utils/html.js'
 
 const DEFAULT_TITLE = 'Bloggy — Read, write, publish'
-
-function stripHtml(html) {
-  return (html || '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim()
-}
 
 function setHeadTag(selector, tagName, attrs) {
   let tag = document.head.querySelector(selector)
@@ -86,8 +74,9 @@ function Post() {
 
     const url = `${window.location.origin}/post/${post.slug}`
     const description = stripHtml(post.content).slice(0, 155)
+    const title = decodeEntities(post.title)
 
-    document.title = `${post.title} — Bloggy`
+    document.title = `${title} — Bloggy`
 
     setHeadTag('meta[name="description"]', 'meta', { name: 'description' }).setAttribute(
       'content',
@@ -95,7 +84,7 @@ function Post() {
     )
     setHeadTag('meta[property="og:title"]', 'meta', { property: 'og:title' }).setAttribute(
       'content',
-      post.title,
+      title,
     )
     setHeadTag('meta[property="og:description"]', 'meta', { property: 'og:description' }).setAttribute(
       'content',
@@ -111,7 +100,7 @@ function Post() {
 
   const deleteHandler = async () => {
     if (!post) return
-    if (!window.confirm(`Delete "${post.title}"? This cannot be undone.`)) return
+    if (!window.confirm(`Delete "${decodeEntities(post.title)}"? This cannot be undone.`)) return
 
     setActionError('')
     try {
@@ -162,6 +151,7 @@ function Post() {
   if (!post) return null
 
   const coverImage = post.featuredImage?.url
+  const displayTitle = decodeEntities(post.title)
 
   return (
     <div className="py-10 sm:py-14">
@@ -171,7 +161,7 @@ function Post() {
             <div className="relative flex justify-center border-b border-slate-200/80 bg-slate-100 p-3">
               <img
                 src={coverImage}
-                alt={post.title}
+                alt={displayTitle}
                 loading="eager"
                 decoding="async"
                 className="max-h-[280px] w-full rounded-[28px] object-cover"
@@ -226,7 +216,7 @@ function Post() {
                 Published Story
               </span>
               <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl">
-                {post.title}
+                {displayTitle}
               </h1>
               {post.userId?.name && (
                 <p className="mt-3 text-sm text-slate-500">By {post.userId.name}</p>
