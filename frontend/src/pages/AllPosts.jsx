@@ -1,10 +1,13 @@
 import React, { useEffect, useState } from 'react'
+import { useSelector } from 'react-redux'
 import { Container, PostCard } from '../components'
 import { getPosts, getMyPosts } from '../api/postService'
 
 const PAGE_SIZE = 9
 
 function AllPosts() {
+  // The page is public now, so the "My posts" tab only appears when signed in.
+  const authStatus = useSelector((state) => state.auth.status)
   const [tab, setTab] = useState('all')
   const [page, setPage] = useState(1)
   const [searchInput, setSearchInput] = useState('')
@@ -81,26 +84,28 @@ function AllPosts() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <div className="inline-flex rounded-2xl bg-slate-100 p-1">
-              <button
-                type="button"
-                onClick={() => changeTab('all')}
-                className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                  tab === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                All posts
-              </button>
-              <button
-                type="button"
-                onClick={() => changeTab('mine')}
-                className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                  tab === 'mine' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                My posts
-              </button>
-            </div>
+            {authStatus && (
+              <div className="inline-flex rounded-2xl bg-slate-100 p-1">
+                <button
+                  type="button"
+                  onClick={() => changeTab('all')}
+                  className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                    tab === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  All posts
+                </button>
+                <button
+                  type="button"
+                  onClick={() => changeTab('mine')}
+                  className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                    tab === 'mine' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+                  }`}
+                >
+                  My posts
+                </button>
+              </div>
+            )}
 
             {tab === 'all' && (
               <form onSubmit={submitSearch} className="ml-auto flex w-full max-w-sm gap-2">

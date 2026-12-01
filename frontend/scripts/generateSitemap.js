@@ -51,13 +51,12 @@ const SITE = (SITE_OVERRIDE || (API_BASE ? new URL(API_BASE).origin : '')).repla
 
 const STATIC_PAGES = [
     { path: '/', changefreq: 'daily', priority: '1.0' },
+    { path: '/all-posts', changefreq: 'weekly', priority: '0.7' },
     { path: '/about', changefreq: 'monthly', priority: '0.5' },
     { path: '/contact', changefreq: 'monthly', priority: '0.5' },
     { path: '/privacy-policy', changefreq: 'yearly', priority: '0.3' },
     { path: '/terms-and-conditions', changefreq: 'yearly', priority: '0.3' },
     { path: '/disclaimer', changefreq: 'yearly', priority: '0.3' },
-    // '/all-posts' is still behind AuthLayout - add it here once that page is
-    // public, otherwise Google gets a login redirect.
 ]
 
 if (!SITE) {

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /add-post
+Disallow: /edit-post/
+
+Sitemap: https://bloggy-1-y7he.onrender.com/sitemap.xml

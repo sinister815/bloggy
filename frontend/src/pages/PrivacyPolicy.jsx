@@ -87,7 +87,7 @@ function PrivacyPolicy() {
           We may update this policy to reflect changes to the website, our practices, or applicable requirements. The revised version will be published on this page with an updated date.
         </p>
         <p>
-          For privacy questions, please visit our <Link className="info-page-link" to="/contact">Contact Us page</Link>. This template should be reviewed against the services actually enabled on the live website and the laws applicable to its visitors.
+          For privacy questions, please visit our <Link className="info-page-link" to="/contact">Contact Us page</Link>.
         </p>
       </section>
     </InfoPageLayout>

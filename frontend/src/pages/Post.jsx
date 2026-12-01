@@ -5,6 +5,31 @@ import { Button, Container } from '../components'
 import parse from 'html-react-parser'
 import { useSelector } from 'react-redux'
 
+const DEFAULT_TITLE = 'Bloggy — Read, write, publish'
+
+function stripHtml(html) {
+  return (html || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function setHeadTag(selector, tagName, attrs) {
+  let tag = document.head.querySelector(selector)
+  if (!tag) {
+    tag = document.createElement(tagName)
+    Object.entries(attrs).forEach(([key, value]) => tag.setAttribute(key, value))
+    document.head.appendChild(tag)
+  }
+  return tag
+}
+
 function Post() {
   // Result is keyed by slug, so a slug change automatically reads as "loading".
   const [result, setResult] = useState({ slug: null, post: null, error: '' })
@@ -54,6 +79,35 @@ function Post() {
       active = false
     }
   }, [slug, navigate])
+
+  // Each post gets its own tab title, description and canonical URL.
+  useEffect(() => {
+    if (!post) return
+
+    const url = `${window.location.origin}/post/${post.slug}`
+    const description = stripHtml(post.content).slice(0, 155)
+
+    document.title = `${post.title} — Bloggy`
+
+    setHeadTag('meta[name="description"]', 'meta', { name: 'description' }).setAttribute(
+      'content',
+      description,
+    )
+    setHeadTag('meta[property="og:title"]', 'meta', { property: 'og:title' }).setAttribute(
+      'content',
+      post.title,
+    )
+    setHeadTag('meta[property="og:description"]', 'meta', { property: 'og:description' }).setAttribute(
+      'content',
+      description,
+    )
+    setHeadTag('meta[property="og:url"]', 'meta', { property: 'og:url' }).setAttribute('content', url)
+    setHeadTag('link[rel="canonical"]', 'link', { rel: 'canonical' }).setAttribute('href', url)
+
+    return () => {
+      document.title = DEFAULT_TITLE
+    }
+  }, [post])
 
   const deleteHandler = async () => {
     if (!post) return
