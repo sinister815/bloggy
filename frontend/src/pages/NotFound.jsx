@@ -1,8 +1,15 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components'
 
 function NotFound() {
+  useEffect(() => {
+    document.title = 'Page not found — Bloggy'
+    return () => {
+      document.title = 'Bloggy — Read, write, publish'
+    }
+  }, [])
+
   return (
     <div className="w-full py-16 sm:py-24">
       <Container>

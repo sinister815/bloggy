@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
 import { getPosts } from '../api/postService'
 import { Container, PostCard } from '../components'
 
@@ -81,6 +82,33 @@ function Home() {
   return (
     <div className="w-full py-10 sm:py-14">
       <Container>
+        <section className="mb-10 rounded-[36px] bg-white/70 px-8 py-10 shadow-lg shadow-slate-900/5 backdrop-blur-sm">
+          <p className="text-xs font-semibold uppercase tracking-[0.32em] text-slate-400">
+            Bloggy Journal
+          </p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl">
+            Practical writing on web development, Node.js and AI tooling.
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-8 text-slate-500">
+            In-depth guides, architecture notes and hands-on tutorials on building and shipping
+            web applications — written to be used, not just read once.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link
+              to="/all-posts"
+              className="rounded-xl bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-95"
+            >
+              Browse all posts
+            </Link>
+            <Link
+              to="/about"
+              className="rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            >
+              About Bloggy
+            </Link>
+          </div>
+        </section>
+
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {posts.map((post) => (
             <div key={post._id}>

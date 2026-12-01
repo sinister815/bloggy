@@ -36,6 +36,12 @@
         <priority>0.3</priority>
     </url>
     <url>
+        <loc>https://bloggy-1-y7he.onrender.com/post/new-tech-no-hype-tools-2026</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://bloggy-1-y7he.onrender.com/post/model-context-protocol-mcp-guide</loc>
         <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
@@ -49,13 +55,13 @@
     </url>
     <url>
         <loc>https://bloggy-1-y7he.onrender.com/post/cloudinary-uploads</loc>
-        <lastmod>2026-11-20</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://bloggy-1-y7he.onrender.com/post/deploy-render</loc>
-        <lastmod>2026-11-20</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
@@ -73,25 +79,25 @@
     </url>
     <url>
         <loc>https://bloggy-1-y7he.onrender.com/post/css-tricks-modern-ui</loc>
-        <lastmod>2026-11-20</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://bloggy-1-y7he.onrender.com/post/mongodb-best-practices</loc>
-        <lastmod>2026-11-20</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://bloggy-1-y7he.onrender.com/post/nodejs-performance</loc>
-        <lastmod>2026-11-20</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>
     <url>
         <loc>https://bloggy-1-y7he.onrender.com/post/react-hooks</loc>
-        <lastmod>2026-11-20</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

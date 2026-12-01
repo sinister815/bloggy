@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { getPost, deletePost } from '../api/postService'
-import { Button, Container } from '../components'
+import { getPost, deletePost, getPosts } from '../api/postService'
+import { Button, Container, PostCard } from '../components'
 import parse from 'html-react-parser'
 import { useSelector } from 'react-redux'
 import { decodeEntities, stripHtml } from '../utils/html.js'
@@ -22,6 +22,7 @@ function Post() {
   // Result is keyed by slug, so a slug change automatically reads as "loading".
   const [result, setResult] = useState({ slug: null, post: null, error: '' })
   const [actionError, setActionError] = useState('')
+  const [related, setRelated] = useState([])
   const { slug } = useParams()
   const navigate = useNavigate()
   const userData = useSelector((state) => state.auth.userData)
@@ -67,6 +68,25 @@ function Post() {
       active = false
     }
   }, [slug, navigate])
+
+  // Two other posts for the "Read next" block; failure here must never break the page.
+  useEffect(() => {
+    if (!post?.slug) return
+
+    let active = true
+
+    getPosts({ limit: 12 })
+      .then((res) => {
+        if (!active) return
+        const rows = Array.isArray(res.data?.rows) ? res.data.rows : []
+        setRelated(rows.filter((item) => item.slug !== post.slug).slice(0, 2))
+      })
+      .catch(() => {})
+
+    return () => {
+      active = false
+    }
+  }, [post])
 
   // Each post gets its own tab title, description and canonical URL.
   useEffect(() => {
@@ -152,10 +172,34 @@ function Post() {
 
   const coverImage = post.featuredImage?.url
   const displayTitle = decodeEntities(post.title)
+  const authorName = post.userId?.name || 'the Bloggy team'
+
+  const publishedAt = new Date(post.updatedAt || post.createdAt || '')
+  const dateLabel = Number.isNaN(publishedAt.getTime())
+    ? ''
+    : publishedAt.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  const wordCount = stripHtml(post.content).split(/\s+/).filter(Boolean).length
+  const readMinutes = Math.max(1, Math.round(wordCount / 200))
 
   return (
     <div className="py-10 sm:py-14">
       <Container>
+        <nav aria-label="Breadcrumb" className="mb-5 text-sm text-slate-500">
+          <Link className="font-medium transition hover:text-sky-700" to="/">
+            Home
+          </Link>
+          <span aria-hidden="true" className="mx-2 text-slate-300">
+            /
+          </span>
+          <Link className="font-medium transition hover:text-sky-700" to="/all-posts">
+            All posts
+          </Link>
+          <span aria-hidden="true" className="mx-2 text-slate-300">
+            /
+          </span>
+          <span className="text-slate-700">{displayTitle}</span>
+        </nav>
+
         <article className="editorial-card overflow-hidden rounded-[36px]">
           {coverImage ? (
             <div className="relative flex justify-center border-b border-slate-200/80 bg-slate-100 p-3">
@@ -218,9 +262,17 @@ function Post() {
               <h1 className="mt-4 font-serif text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl">
                 {displayTitle}
               </h1>
-              {post.userId?.name && (
-                <p className="mt-3 text-sm text-slate-500">By {post.userId.name}</p>
-              )}
+              <p className="mt-3 flex flex-wrap items-center gap-x-2 text-sm text-slate-500">
+                <span>By {authorName}</span>
+                {dateLabel && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <time dateTime={publishedAt.toISOString()}>{dateLabel}</time>
+                  </>
+                )}
+                <span aria-hidden="true">·</span>
+                <span>{readMinutes} min read</span>
+              </p>
             </div>
 
             {actionError && (
@@ -230,8 +282,35 @@ function Post() {
             )}
 
             <div className="post-content">{parse(post.content)}</div>
+
+            <footer className="mt-10 border-t border-slate-200 pt-6 text-sm leading-7 text-slate-600">
+              <p className="font-semibold text-slate-900">Written by {authorName}</p>
+              <p className="mt-1 max-w-2xl">
+                Publishes practical notes on web development, APIs and deployment on Bloggy. Found
+                something unclear or out of date? Corrections are welcome.
+              </p>
+              <Link
+                to="/contact"
+                className="mt-3 inline-flex rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              >
+                Contact the author
+              </Link>
+            </footer>
           </div>
         </article>
+
+        {related.length > 0 && (
+          <section className="mt-10">
+            <h2 className="mb-4 font-serif text-2xl font-semibold text-slate-900">Read next</h2>
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {related.map((item) => (
+                <div key={item._id}>
+                  <PostCard {...item} />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </Container>
     </div>
   )

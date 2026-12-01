@@ -13,6 +13,13 @@ function AllPosts() {
   const [searchInput, setSearchInput] = useState('')
   const [query, setQuery] = useState('')
 
+  useEffect(() => {
+    document.title = 'All Posts — Bloggy'
+    return () => {
+      document.title = 'Bloggy — Read, write, publish'
+    }
+  }, [])
+
   // Result is keyed by the request, so any tab/page/query change reads as loading.
   const requestKey = `${tab}|${page}|${query}`
   const [result, setResult] = useState({ key: null, rows: [], pages: 1, total: 0, error: '' })
